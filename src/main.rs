@@ -5,7 +5,13 @@ fn main() -> io::Result<()> {
     let mut args_iter = env::args().skip(1);
 
     let scwd = match args_iter.next() {
-	Some(cwd) => cwd,
+	Some(arg) => match arg.as_str() {
+	    "-h" | "--help" => {
+		println!("Usage: fdp [INPUT] or fdp (uses current directory)");
+		return Ok(());
+	    },
+	    _ => arg
+	},
 	None => {
 	    let cwd = env::current_dir()?;
 	    let Some(scwd) = cwd.to_str() else {
