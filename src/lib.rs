@@ -1,4 +1,4 @@
-pub fn convert_to_backward_slash(dp_str: &str) -> String {
+pub fn convert_to_backward_slash(dp_str: String) -> String {
     dp_str
         .chars()
         .map(|c| match c {
@@ -8,7 +8,7 @@ pub fn convert_to_backward_slash(dp_str: &str) -> String {
         .collect()
 }
 
-pub fn convert_to_forward_slash(dp_str: &str) -> String {
+pub fn convert_to_forward_slash(dp_str: String) -> String {
     dp_str
         .chars()
         .map(|c| match c {
@@ -18,7 +18,7 @@ pub fn convert_to_forward_slash(dp_str: &str) -> String {
         .collect()
 }
 
-pub fn reverse_slashes(dp_str: &str) -> String {
+pub fn reverse_slashes(dp_str: String) -> String {
     dp_str
         .chars()
         .map(|c| match c {

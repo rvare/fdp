@@ -1,3 +1,5 @@
+// Copyright 2026 Richard Varela (rvare) <richardvare13@gmail.com>
+
 use fdp::*;
 use std::{env, io};
 
@@ -17,11 +19,10 @@ fn show_help() {
 }
 
 fn main() -> io::Result<()> {
-    let mut args_iter = env::args().skip(1).peekable();
     let mut dir: Option<String> = None;
     let mut slash_type: Slash = Slash::Reverse;
 
-    while let Some(arg) = args_iter.next() {
+    for arg in env::args().skip(1) {
         match arg.as_str() {
             "-h" | "--help" => {
                 show_help();
@@ -49,9 +50,9 @@ fn main() -> io::Result<()> {
     };
 
     let converted_cwd: String = match slash_type {
-        Slash::Back => convert_to_backward_slash(scwd.as_str()),
-        Slash::Forward => convert_to_forward_slash(scwd.as_str()),
-        Slash::Reverse => reverse_slashes(scwd.as_str()),
+        Slash::Back => convert_to_backward_slash(scwd),
+        Slash::Forward => convert_to_forward_slash(scwd),
+        Slash::Reverse => reverse_slashes(scwd),
     };
 
     println!("{}", converted_cwd);
