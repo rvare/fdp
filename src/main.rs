@@ -21,6 +21,7 @@ enum Slash {
     Back,
     Forward,
     Reverse,
+    Escaped,
 }
 
 fn show_help() {
@@ -28,6 +29,7 @@ fn show_help() {
     println!("       Using fdp with no input will use current directory.");
     println!("The following options let you pick which slash to use.");
     println!("\t-b, --backslash  Convert to backslash");
+    println!("\t-e, --escaped    Convert to use escaped backslashes");
     println!("\t-f, --forward    Convert to forwardslash");
     println!("\t-r, --reverse    Reverse all slashes");
     println!("\t-h, --help       Show this help info");
@@ -46,6 +48,7 @@ fn main() -> io::Result<()> {
             "-b" | "--backslash" => slash_type = Slash::Back,
             "-f" | "--forwardslash" => slash_type = Slash::Forward,
             "-r" | "--reverse" => slash_type = Slash::Reverse,
+            "-e" | "--escaped" => slash_type = Slash::Escaped,
             _ => dir = Some(arg),
         }
     }
@@ -68,6 +71,7 @@ fn main() -> io::Result<()> {
         Slash::Back => convert_to_backward_slash(scwd),
         Slash::Forward => convert_to_forward_slash(scwd),
         Slash::Reverse => reverse_slashes(scwd),
+        Slash::Escaped => convert_to_escaped_slash(scwd),
     };
 
     println!("{}", converted_cwd);
