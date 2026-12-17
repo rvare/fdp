@@ -16,6 +16,7 @@ If not, see <https://www.gnu.org/licenses/>.
 
 use fdp::*;
 use std::{env, io};
+use std::io::{IsTerminal, Read};
 
 enum Slash {
     Back,
@@ -27,6 +28,7 @@ enum Slash {
 fn show_help() {
     println!("Usage: fdp [OPTION] [INPUT]");
     println!("       Using fdp with no input will use current directory.");
+    println!("       If no option is given, default behavior is to reverse the slashes.");
     println!("The following options let you pick which slash to use.");
     println!("\t-b, --backslash      Convert to backslash");
     println!("\t-d, --remove-letter  Remove drive letter");
@@ -41,7 +43,6 @@ fn main() -> io::Result<()> {
     let mut dir: Option<String> = None;
     let mut slash_type: Slash = Slash::Reverse;
     let mut remove_letter: bool = false;
-
     for arg in env::args().skip(1) {
         match arg.as_str() {
             "-h" | "--help" => {
@@ -65,14 +66,18 @@ fn main() -> io::Result<()> {
     let scwd = match dir {
         Some(dir) => dir.to_string(),
         None => {
-            let cwd = match env::current_dir() {
-                Ok(cwd) => cwd,
-                Err(err) => return Err(err),
-            };
-            let Some(scwd) = cwd.to_str() else {
-                panic!("Given path did not contain valid unicode.");
-            };
-            scwd.to_string()
+	    if !io::stdin().is_terminal() {
+		let mut pipe_input = String::new();
+		io::stdin().read_to_string(&mut pipe_input)?;
+		pipe_input
+	    } else {
+		let cwd = env::current_dir()?;
+		let Some(scwd) = cwd.to_str() else {
+                    panic!("Given path did not contain valid unicode.");
+		};
+		scwd.to_string()
+	    }
+
         }
     };
 
@@ -87,7 +92,13 @@ fn main() -> io::Result<()> {
 	converted_cwd = remove_drive_letter(converted_cwd);
     }
 
-    println!("{}", converted_cwd);
+    // Change output based on if a pipe is being used.
+    if io::stdout().is_terminal() {
+	println!("{}", converted_cwd);
+    } else {
+	print!("{}", converted_cwd);
+    }
+
 
     Ok(())
 }
