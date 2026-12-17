@@ -34,6 +34,7 @@ fn show_help() {
     println!("\t-f, --forward        Convert to forwardslash");
     println!("\t-r, --reverse        Reverse all slashes");
     println!("\t-h, --help           Show this help info");
+    println!("\t-v, --version        Show version number");
 }
 
 fn main() -> io::Result<()> {
@@ -46,7 +47,12 @@ fn main() -> io::Result<()> {
             "-h" | "--help" => {
                 show_help();
                 return Ok(());
-            }
+            },
+	    "-v" | "--version" => {
+		const VERSION: &str = env!("CARGO_PKG_VERSION");
+		println!("{VERSION}");
+		return Ok(());
+	    },
             "-b" | "--backslash" => slash_type = Slash::Back,
             "-f" | "--forwardslash" => slash_type = Slash::Forward,
             "-r" | "--reverse" => slash_type = Slash::Reverse,
