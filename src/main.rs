@@ -28,16 +28,18 @@ fn show_help() {
     println!("Usage: fdp [OPTION] [INPUT]");
     println!("       Using fdp with no input will use current directory.");
     println!("The following options let you pick which slash to use.");
-    println!("\t-b, --backslash  Convert to backslash");
-    println!("\t-e, --escaped    Convert to use escaped backslashes");
-    println!("\t-f, --forward    Convert to forwardslash");
-    println!("\t-r, --reverse    Reverse all slashes");
-    println!("\t-h, --help       Show this help info");
+    println!("\t-b, --backslash      Convert to backslash");
+    println!("\t-d, --remove-letter  Remove drive letter");
+    println!("\t-e, --escaped        Convert to use escaped backslashes");
+    println!("\t-f, --forward        Convert to forwardslash");
+    println!("\t-r, --reverse        Reverse all slashes");
+    println!("\t-h, --help           Show this help info");
 }
 
 fn main() -> io::Result<()> {
     let mut dir: Option<String> = None;
     let mut slash_type: Slash = Slash::Reverse;
+    let mut remove_letter: bool = false;
 
     for arg in env::args().skip(1) {
         match arg.as_str() {
@@ -49,6 +51,7 @@ fn main() -> io::Result<()> {
             "-f" | "--forwardslash" => slash_type = Slash::Forward,
             "-r" | "--reverse" => slash_type = Slash::Reverse,
             "-e" | "--escaped" => slash_type = Slash::Escaped,
+	    "-d" | "--remove-letter" => remove_letter = true,
             _ => dir = Some(arg),
         }
     }
@@ -67,12 +70,16 @@ fn main() -> io::Result<()> {
         }
     };
 
-    let converted_cwd: String = match slash_type {
+    let mut converted_cwd: String = match slash_type {
         Slash::Back => convert_to_backward_slash(scwd),
         Slash::Forward => convert_to_forward_slash(scwd),
         Slash::Reverse => reverse_slashes(scwd),
         Slash::Escaped => convert_to_escaped_slash(scwd),
     };
+
+    if remove_letter {
+	converted_cwd = remove_drive_letter(converted_cwd);
+    }
 
     println!("{}", converted_cwd);
 

@@ -37,6 +37,13 @@ pub fn convert_to_escaped_slash(dp_str: String) -> String {
     dp_str.replace("\\", "\\\\").replace("/", "\\\\")
 }
 
+pub fn remove_drive_letter(dp_str: String) -> String {
+    dp_str
+	.chars()
+	.skip(2)
+	.collect()
+}
+
 #[cfg(test)]
 pub mod tests {
     use super::*;
@@ -76,5 +83,11 @@ pub mod tests {
         let test_var3: String = String::from("foo\\bar/go");
         let test_out3: String = convert_to_escaped_slash(test_var3);
         assert_eq!(test_out3, "foo\\\\bar\\\\go");
+    }
+
+    #[test]
+    fn test_remove_drive_letter() {
+	let result = remove_drive_letter(String::from("C:\\foo\\bar"));
+	assert_eq!(result, "\\foo\\bar");
     }
 }
