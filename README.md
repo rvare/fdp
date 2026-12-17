@@ -15,9 +15,12 @@ When given an input and no option, convert the slashes of the given path string 
 The following is the list of options you can use with `fdp`:
 
 - `-b` or `--backslash`: Convert to back-slash.
+- `-d` or `--remove-letter`: Remove drive letter.
+- `-e` or `--escaped`: Convert to use escaped backslashes
 - `-f` or `--forward`: Convert to forward-slash.
 - `-r` or `--reverse`: Reverse all slashes to their opposite.
 - `-h` or `--help`: Show help information.
+- `-v` or `--version`: Show version number.
 
 These options can be used with or without an input.
 

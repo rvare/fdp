@@ -38,10 +38,7 @@ pub fn convert_to_escaped_slash(dp_str: String) -> String {
 }
 
 pub fn remove_drive_letter(dp_str: String) -> String {
-    dp_str
-	.chars()
-	.skip(2)
-	.collect()
+    dp_str.chars().skip(2).collect()
 }
 
 #[cfg(test)]
@@ -87,7 +84,7 @@ pub mod tests {
 
     #[test]
     fn test_remove_drive_letter() {
-	let result = remove_drive_letter(String::from("C:\\foo\\bar"));
-	assert_eq!(result, "\\foo\\bar");
+        let result = remove_drive_letter(String::from("C:\\foo\\bar"));
+        assert_eq!(result, "\\foo\\bar");
     }
 }

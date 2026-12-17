@@ -15,8 +15,8 @@ If not, see <https://www.gnu.org/licenses/>.
 */
 
 use fdp::*;
-use std::{env, io};
 use std::io::{IsTerminal, Read};
+use std::{env, io};
 
 enum Slash {
     Back,
@@ -48,17 +48,17 @@ fn main() -> io::Result<()> {
             "-h" | "--help" => {
                 show_help();
                 return Ok(());
-            },
-	    "-v" | "--version" => {
-		const VERSION: &str = env!("CARGO_PKG_VERSION");
-		println!("{VERSION}");
-		return Ok(());
-	    },
+            }
+            "-v" | "--version" => {
+                const VERSION: &str = env!("CARGO_PKG_VERSION");
+                println!("{VERSION}");
+                return Ok(());
+            }
             "-b" | "--backslash" => slash_type = Slash::Back,
             "-f" | "--forwardslash" => slash_type = Slash::Forward,
             "-r" | "--reverse" => slash_type = Slash::Reverse,
             "-e" | "--escaped" => slash_type = Slash::Escaped,
-	    "-d" | "--remove-letter" => remove_letter = true,
+            "-d" | "--remove-letter" => remove_letter = true,
             _ => dir = Some(arg),
         }
     }
@@ -66,18 +66,17 @@ fn main() -> io::Result<()> {
     let scwd = match dir {
         Some(dir) => dir.to_string(),
         None => {
-	    if !io::stdin().is_terminal() {
-		let mut pipe_input = String::new();
-		io::stdin().read_to_string(&mut pipe_input)?;
-		pipe_input
-	    } else {
-		let cwd = env::current_dir()?;
-		let Some(scwd) = cwd.to_str() else {
+            if !io::stdin().is_terminal() {
+                let mut pipe_input = String::new();
+                io::stdin().read_to_string(&mut pipe_input)?;
+                pipe_input
+            } else {
+                let cwd = env::current_dir()?;
+                let Some(scwd) = cwd.to_str() else {
                     panic!("Given path did not contain valid unicode.");
-		};
-		scwd.to_string()
-	    }
-
+                };
+                scwd.to_string()
+            }
         }
     };
 
@@ -89,16 +88,15 @@ fn main() -> io::Result<()> {
     };
 
     if remove_letter {
-	converted_cwd = remove_drive_letter(converted_cwd);
+        converted_cwd = remove_drive_letter(converted_cwd);
     }
 
     // Change output based on if a pipe is being used.
     if io::stdout().is_terminal() {
-	println!("{}", converted_cwd);
+        println!("{}", converted_cwd);
     } else {
-	print!("{}", converted_cwd);
+        print!("{}", converted_cwd);
     }
-
 
     Ok(())
 }
